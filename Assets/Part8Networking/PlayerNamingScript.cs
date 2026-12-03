@@ -9,8 +9,6 @@ public class PlayerNamingScript : NetworkBehaviour
     //Set the name of the player to the value sent
     public void SetName(string to)
     {
-        thisPlayerName = to;
-
         //Set the player name to the value received
         thisPlayerName = to;
 
@@ -22,7 +20,8 @@ public class PlayerNamingScript : NetworkBehaviour
             if (p.IsLocalPlayer)
             {
                 p.playerInformation.Value.SetName(to);
-                p.DebugClientRpc(p.OwnerClientId.ToString());
+                Debug.Log(p.playerInformation.Value.name);
+                p.DebugClientRpc(p.playerInformation.Value.name.ToString());
                 return;
             }
         }
